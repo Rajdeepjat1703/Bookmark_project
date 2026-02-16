@@ -76,7 +76,9 @@ export default function Home() {
       channelRef.current = null;
     }
 
-    const channel = supabase
+    // Cast to any here to avoid tight coupling to Realtime TypeScript
+    // overloads while still using the correct runtime API.
+    const channel = (supabase as any)
       .channel("bookmarks-realtime")
       .on(
         "postgres_changes",
